@@ -19,3 +19,17 @@ export LC_IDENTIFICATION="zh_CN.UTF-8"
 export LC_ALL=zh_CN.UTF-8
 
 ***
+优先级LC_ALL>LC_*>LANG,对中文字符来说，是LC_CTYPE起决定作用的。
+4. 第三步之后，可以保证terminal命令行可以输入中文了。然后使用mysql命令连接上服务器
+mysql -h(ip) -P(port) -u(user) -p(passwd) (dbinstance)
+5. 查看数据库的字符集 
+   SHOW VARIABLES LIKE 'character_set_%';
+   要求：character_set_client、character_set_connection、character_set_results和character_set_database要保持一致，character_set_system代表字段名称等的编码方式，属于只读数据，不能修改;character_set_server是服务器编码方式。
+   表级别：mysql> show create table (tablename)
+   列级别: show full columns from (tablename)
+   服务器级别(character_set_server) > 数据库级别(character_set_database) > 表级别 > 列级别
+   查看数据库的collate(字符大小比较方式)
+   SHOW VARIABLES LIKE '%collation%';
+
+
+
